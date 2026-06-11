@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理画面 | 設備診断ツール</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Sans','Yu Gothic UI',sans-serif;background:#F4F8FA;color:#2C2C2A;min-height:100vh}
+.header{background:#0D2535;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo{font-size:13px;font-weight:600;color:#9FE1CB}
+.header-title{font-size:13px;color:#8EAAB8}
+.header-badge{font-size:11px;background:#1D9E75;color:#fff;padding:2px 8px;border-radius:99px}
+.header-link{font-size:12px;color:#8EAAB8;text-decoration:none}
+.header-link:hover{color:#9FE1CB}
+
+/* Login */
+.login-wrap{max-width:400px;margin:80px auto;padding:0 20px}
+.login-card{background:#fff;border:.5px solid #D3D1C7;border-radius:12px;padding:32px}
+.login-h{font-size:18px;font-weight:700;margin-bottom:4px;color:#2C2C2A}
+.login-sub{font-size:12px;color:#5F5E5A;margin-bottom:24px}
+label.fl{display:block;font-size:12px;font-weight:600;color:#5F5E5A;margin-bottom:6px}
+input.fi{width:100%;border:.5px solid #D3D1C7;border-radius:8px;padding:10px 14px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s}
+input.fi:focus{border-color:#0F6E56}
+.btn-login{width:100%;margin-top:16px;padding:12px;background:#0D2535;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn-login:hover{background:#122F42}
+.login-err{font-size:12px;color:#A32D2D;margin-top:8px;display:none}
+
+/* Dashboard */
+.dash{display:none}
+.container{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:#fff;border-radius:10px;border:.5px solid #D3D1C7;padding:16px}
+.stat-label{font-size:11px;color:#5F5E5A;margin-bottom:4px}
+.stat-val{font-size:28px;font-weight:700;color:#2C2C2A}
+.stat-sub{font-size:11px;color:#888780;margin-top:2px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-size:15px;font-weight:700;color:#2C2C2A}
+.btn-refresh{background:#fff;border:.5px solid #D3D1C7;border-radius:6px;padding:6px 14px;font-size:12px;font-family:inherit;cursor:pointer;color:#5F5E5A}
+.btn-refresh:hover{background:#F1EFE8}
+
+.table-wrap{background:#fff;border:.5px solid #D3D1C7;border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{background:#F4F8FA}
+th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:#5F5E5A;border-bottom:.5px solid #D3D1C7;white-space:nowrap}
+td{padding:10px 12px;font-size:12px;color:#2C2C2A;border-bottom:.5px solid #D3D1C7;vertical-align:top;word-break:break-all}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#F8FCFA}
+
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-gray{background:#F1EFE8;color:#5F5E5A}
+
+.services-cell{display:flex;flex-wrap:wrap;gap:4px}
+.loading{text-align:center;padding:40px;color:#888780;font-size:14px}
+.empty{text-align:center;padding:40px;color:#888780;font-size:13px}
+
+/* col widths */
+th:nth-child(1),td:nth-child(1){width:80px}
+th:nth-child(2),td:nth-child(2){width:110px}
+th:nth-child(3),td:nth-child(3){width:80px}
+th:nth-child(4),td:nth-child(4){width:90px}
+th:nth-child(5),td:nth-child(5){width:80px}
+th:nth-child(6),td:nth-child(6){width:auto}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <span class="header-logo">MergeVision</span>
+    <span class="header-title">設備診断ツール</span>
+    <span class="header-badge">管理画面</span>
+  </div>
+  <a class="header-link" href="index.html">← 診断ツールへ</a>
+</div>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-card">
+    <div class="login-h">管理画面ログイン</div>
+    <div class="login-sub">パスワードを入力してください</div>
+    <label class="fl">パスワード</label>
+    <input class="fi" type="password" id="pw-input" placeholder="••••••••">
+    <button class="btn-login" onclick="doLogin()">ログイン</button>
+    <div class="login-err" id="login-err">パスワードが違います</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dash" id="dashboard">
+  <div class="container">
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">総診断数</div>
+        <div class="stat-val" id="stat-total">—</div>
+        <div class="stat-sub">累計</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">今週</div>
+        <div class="stat-val" id="stat-week">—</div>
+        <div class="stat-sub">件</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最多お困りごと</div>
+        <div class="stat-val" id="stat-top" style="font-size:16px;padding-top:6px">—</div>
+        <div class="stat-sub">（Q1）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">会社名あり</div>
+        <div class="stat-val" id="stat-named">—</div>
+        <div class="stat-sub">件</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">診断履歴</div>
+      <button class="btn-refresh" onclick="loadData()">↻ 更新</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日時</th>
+            <th>会社名</th>
+            <th>Q1 お困りごと</th>
+            <th>Q2 詳細</th>
+            <th>規模感</th>
+            <th>提案されたサービス</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr><td colspan="6" class="loading">読み込み中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://wvhwxpookqktbzfofxcy.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2aHd4cG9va3FrdGJ6Zm9meGN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwNzM4ODAsImV4cCI6MjA5NjY0OTg4MH0.wzKen3asNkQ0zttVvUnpzmJZRUjTf7fzHBd3Go23ptE';
+const ADMIN_PASSWORD = 'admin1234';
+
+const SITUATION_LABELS = { automation:'自動化・省力化', drawing:'図面まわり', repair:'設備修理・改造', consult:'まず相談' };
+const DETAIL_LABELS = {
+  paper:'紙図面のみ', '2dto3d':'2D→3D化', manage:'管理できない', reverse:'現物のみ',
+  transfer:'搬送・移動', inspection:'測定・検査', assembly:'加工・組み立て', undecided:'未定',
+};
+const SCALE_LABELS = { line:'ライン単位', unit:'装置ひとつ', part:'部品単位', unknown:'不明' };
+const BADGE_CLASS = { automation:'badge-teal', drawing:'badge-blue', repair:'badge-amber', consult:'badge-gray' };
+
+function doLogin() {
+  const pw = document.getElementById('pw-input').value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById('login-wrap').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadData();
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+async function loadData() {
+  document.getElementById('table-body').innerHTML = '<tr><td colspan="6" class="loading">読み込み中...</td></tr>';
+  if (SUPABASE_URL === 'https://wvhwxpookqktbzfofxcy.supabase.co') {
+    document.getElementById('table-body').innerHTML = '<tr><td colspan="6" class="empty">Supabase未設定です。index.html と admin.html の設定値を更新してください。</td></tr>';
+    return;
+  }
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/setsubi_shindan?order=created_at.desc&limit=200`, {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+    });
+    const rows = await res.json();
+    renderTable(rows);
+    renderStats(rows);
+  } catch(e) {
+    document.getElementById('table-body').innerHTML = '<tr><td colspan="6" class="empty">データの取得に失敗しました</td></tr>';
+  }
+}
+
+function renderStats(rows) {
+  document.getElementById('stat-total').textContent = rows.length;
+  const weekAgo = new Date(Date.now() - 7*24*60*60*1000);
+  document.getElementById('stat-week').textContent = rows.filter(r => new Date(r.created_at) > weekAgo).length;
+  document.getElementById('stat-named').textContent = rows.filter(r => r.company_name && r.company_name !== '（未入力）').length;
+  const counts = {};
+  rows.forEach(r => { counts[r.situation] = (counts[r.situation]||0)+1; });
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('stat-top').textContent = top ? (SITUATION_LABELS[top[0]]||top[0]) : '—';
+}
+
+function renderTable(rows) {
+  if (!rows.length) {
+    document.getElementById('table-body').innerHTML = '<tr><td colspan="6" class="empty">まだ診断データがありません</td></tr>';
+    return;
+  }
+  document.getElementById('table-body').innerHTML = rows.map(r => {
+    const dt = new Date(r.created_at);
+    const dateStr = `${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+    const sitLabel = SITUATION_LABELS[r.situation] || r.situation || '—';
+    const sitBadge = BADGE_CLASS[r.situation] || 'badge-gray';
+    const detLabel = DETAIL_LABELS[r.drawing_detail || r.automation_detail] || r.drawing_detail || r.automation_detail || '—';
+    const scLabel = SCALE_LABELS[r.scale] || r.scale || '—';
+    const svcs = (r.services || '').split(' / ').filter(Boolean);
+    const svcsHtml = svcs.map(s => `<span class="badge badge-teal">${s}</span>`).join('');
+    return `<tr>
+      <td>${dateStr}</td>
+      <td>${escHtml(r.company_name || '—')}</td>
+      <td><span class="badge ${sitBadge}">${sitLabel}</span></td>
+      <td>${detLabel}</td>
+      <td>${scLabel}</td>
+      <td><div class="services-cell">${svcsHtml}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+function escHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+</html>
