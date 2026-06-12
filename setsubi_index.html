@@ -167,9 +167,11 @@ const QUESTIONS = [
     text: '現在、どんな状況で困っていますか？',
     sub: '当てはまるものをひとつ選んでください（複数ある場合は最も急ぎのもの）',
     choices: [
-      { val:'automation', icon:'⚙', main:'自動化・省力化したい', desc:'手作業が多い、人手が足りない、同じ作業の繰り返しをなんとかしたい' },
-      { val:'drawing',    icon:'📄', main:'図面まわりで困っている', desc:'紙図面しかない、古い、管理できていない、3Dデータがない' },
-      { val:'optical',    icon:'🔭', main:'光学・精密設計の相談をしたい', desc:'光学系の設計・見直し、HUD/AR/照明光学系、試作・シミュレーションなど' },
+      { val:'automation', icon:'⚙',  main:'自動化・省力化したい',         desc:'手作業が多い、人手が足りない、同じ作業の繰り返しをなんとかしたい' },
+      { val:'drawing',    icon:'📄', main:'図面まわりで困っている',        desc:'紙図面しかない、古い、管理できていない、3Dデータがない' },
+      { val:'optical',    icon:'🔭', main:'光学・精密設計の相談をしたい',  desc:'光学系の設計・見直し、HUD/AR/照明光学系、試作・シミュレーションなど' },
+      { val:'electrical', icon:'⚡', main:'電気回路・基板設計の相談をしたい', desc:'電気回路設計、FPC設計、EMI対策、電源設計、デバッグ検証など' },
+      { val:'production', icon:'🏭', main:'生産ライン・製品設計の相談をしたい', desc:'ライン構築、工数削減、不良低減、製品設計、解析シミュレーションなど' },
       { val:'repair',     icon:'🔧', main:'古い設備を直したい・改造したい', desc:'壊れた、老朽化した、図面も資料もない設備をなんとかしたい' },
       { val:'consult',    icon:'💬', main:'何から手をつければいいかわからない', desc:'課題はあるが整理できていない、まず相談したい' },
     ]
@@ -181,10 +183,10 @@ const QUESTIONS = [
     text: '図面はどんな状態ですか？',
     sub: '現在の状況を教えてください',
     choices: [
-      { val:'paper',   icon:'📦', main:'紙の図面しかない', desc:'紙図面が棚に積まれている、スキャンもしていない' },
+      { val:'paper',   icon:'📦', main:'紙の図面しかない',           desc:'紙図面が棚に積まれている、スキャンもしていない' },
       { val:'2dto3d',  icon:'🧊', main:'2D図面はあるが3Dデータがない', desc:'CADデータはあるが平面のみ、3Dモデルが欲しい' },
       { val:'manage',  icon:'🗂', main:'図面が多すぎて管理できていない', desc:'どこに何があるか分からない、バラバラに保管されている' },
-      { val:'reverse', icon:'🔍', main:'現物はあるが図面が存在しない', desc:'設備や部品はあるが、図面が作られていない・紛失した' },
+      { val:'reverse', icon:'🔍', main:'現物はあるが図面が存在しない',  desc:'設備や部品はあるが、図面が作られていない・紛失した' },
     ]
   },
   {
@@ -194,9 +196,9 @@ const QUESTIONS = [
     text: '自動化したい作業は、どんな内容ですか？',
     sub: '近い内容を選んでください',
     choices: [
-      { val:'transfer',   icon:'🚛', main:'搬送・移動の作業', desc:'部品や製品を運ぶ、並べる、仕分けるなどの繰り返し作業' },
-      { val:'inspection', icon:'🔬', main:'測定・検査の作業', desc:'品質チェック、寸法測定、調整など精度が必要な工程' },
-      { val:'assembly',   icon:'⚡', main:'加工・組み立ての作業', desc:'ネジ締め、圧入、接着、はんだ付けなど製造工程' },
+      { val:'transfer',   icon:'🚛', main:'搬送・移動の作業',         desc:'部品や製品を運ぶ、並べる、仕分けるなどの繰り返し作業' },
+      { val:'inspection', icon:'🔬', main:'測定・検査の作業',         desc:'品質チェック、寸法測定、調整など精度が必要な工程' },
+      { val:'assembly',   icon:'🔩', main:'加工・組み立ての作業',     desc:'ネジ締め、圧入、接着、はんだ付けなど製造工程' },
       { val:'undecided',  icon:'💭', main:'まだ決まっていない・相談したい', desc:'どこから自動化するか検討段階、一緒に考えてほしい' },
     ]
   },
@@ -207,41 +209,75 @@ const QUESTIONS = [
     text: '光学・精密設計で、どんな内容ですか？',
     sub: '近い内容を選んでください',
     choices: [
-      { val:'optical_new',    icon:'💡', main:'新規の光学系を設計したい', desc:'照明・投射・導光など、光学系を一から設計してほしい' },
-      { val:'optical_review', icon:'🔎', main:'既存の光学系を見直したい', desc:'性能が出ない、改善したい、シミュレーションで確認したい' },
-      { val:'optical_hud',    icon:'🥽', main:'HUD・ARグラス関連', desc:'車載HUD、ARグラス向けの光学エンジン・導光板設計など' },
-      { val:'optical_consult',icon:'💬', main:'まず相談したい', desc:'光学設計が必要かどうかも含めて聞いてほしい' },
+      { val:'optical_new',     icon:'💡', main:'新規の光学系を設計したい',  desc:'照明・投射・導光など、光学系を一から設計してほしい' },
+      { val:'optical_review',  icon:'🔎', main:'既存の光学系を見直したい',  desc:'性能が出ない、改善したい、シミュレーションで確認したい' },
+      { val:'optical_hud',     icon:'🥽', main:'HUD・ARグラス関連',        desc:'車載HUD、ARグラス向けの光学エンジン・導光板設計など' },
+      { val:'optical_consult', icon:'💬', main:'まず相談したい',            desc:'光学設計が必要かどうかも含めて聞いてほしい' },
+    ]
+  },
+  {
+    id: 'electrical_detail',
+    cond: { situation: 'electrical' },
+    step: '質問 2',
+    text: '電気回路・基板設計で、どんな内容ですか？',
+    sub: '近い内容を選んでください',
+    choices: [
+      { val:'elec_circuit', icon:'🔌', main:'電気回路・基板を設計したい',   desc:'回路設計、アートワーク指示、USB/DisplayPort/MCUなどの高速信号対応' },
+      { val:'elec_fpc',     icon:'📏', main:'FPC（フレキシブル基板）設計',  desc:'薄型・屈曲が必要な部品への配線、LD・受光素子搭載など' },
+      { val:'elec_emi',     icon:'📡', main:'EMI対策・ノイズ問題を解決したい', desc:'放射エミッションの測定・解析・対策検討' },
+      { val:'elec_debug',   icon:'🛠', main:'回路のデバッグ・検証をしたい',  desc:'動かない、誤動作する、オシロスコープを使った原因調査' },
+    ]
+  },
+  {
+    id: 'production_detail',
+    cond: { situation: 'production' },
+    step: '質問 2',
+    text: '生産ライン・製品設計で、どんな内容ですか？',
+    sub: '近い内容を選んでください',
+    choices: [
+      { val:'prod_line',    icon:'🏗', main:'新規ラインの構築・立ち上げ',      desc:'生産ライン設計、治工具設計、現場立ち上げ支援' },
+      { val:'prod_kaizen',  icon:'📉', main:'現場の工数削減・不良低減',        desc:'IE手法による作業改善、省人化、根本原因からの解決' },
+      { val:'prod_design',  icon:'✏️', main:'製品設計・構造設計',              desc:'メカ設計、素材・工法選定（ダイカスト・樹脂・板金など）' },
+      { val:'prod_sim',     icon:'💻', main:'解析・シミュレーション',           desc:'応力解析、熱解析、振動解析、衝撃解析による設計品質担保' },
     ]
   },
   {
     id: 'scale',
-    cond_not: { situation: 'optical' },
+    cond_not: { situation: ['optical','electrical','production'] },
     step: '質問 3',
     text: '設備・作業の規模感を教えてください',
     sub: 'おおよそで構いません',
     choices: [
-      { val:'line',    icon:'🏭', main:'ライン・工程単位', desc:'一つの工程や製造ラインをまるごと改善したい' },
-      { val:'unit',    icon:'🖥', main:'機械・装置ひとつ', desc:'特定の装置や機械を新設・改造したい' },
+      { val:'line',    icon:'🏭', main:'ライン・工程単位',   desc:'一つの工程や製造ラインをまるごと改善したい' },
+      { val:'unit',    icon:'🖥', main:'機械・装置ひとつ',   desc:'特定の装置や機械を新設・改造したい' },
       { val:'part',    icon:'🔩', main:'部品・ユニット単位', desc:'一部の機構だけ作り直したい、部品の図面を起こしたい' },
-      { val:'unknown', icon:'❓', main:'まだわからない', desc:'規模感から一緒に整理してほしい' },
+      { val:'unknown', icon:'❓', main:'まだわからない',     desc:'規模感から一緒に整理してほしい' },
     ]
   },
 ];
 
 const SERVICES = {
-  drawing_paper:      { bg:'#E6F1FB', ic:'#0C447C', icon:'📋', title:'紙図面の電子化・デジタル管理', body:'紙で保管されている図面を電子データ（PDF・DXF等）に変換。検索・共有しやすい形で整理します。', evidence:'精密機器メーカーでの長年の設計業務で、多数の設備図面を管理・更新してきた実績があります。' },
-  drawing_2dto3d:     { bg:'#E1F5EE', ic:'#085041', icon:'📐', title:'2D図面から3Dモデルへの変換', body:'既存の2D図面をもとに3D CADモデルを作成。干渉チェックや設計変更が格段にやりやすくなります。', evidence:'2D・3D CADを用いた自動機・光学機器設計を複数担当。メカ設計から光学系まで幅広く対応できます。' },
-  drawing_reverse:    { bg:'#FAEEDA', ic:'#633806', icon:'🔍', title:'現物からの図面起こし（リバースエンジニアリング）', body:'図面のない現物設備を実測・調査し、図面を新規作成。設備の修理・改造・後継機製作に活用できます。', evidence:'図面・資料のない古い設備の修理・改造対応の経験あり。現物から設計情報を復元するノウハウがあります。' },
-  drawing_manage:     { bg:'#E1F5EE', ic:'#085041', icon:'🗂', title:'図面整理・管理体制の構築支援', body:'バラバラになっている図面を整理し、検索・更新しやすい管理ルールを作ります。電子化と合わせてご提案も可能です。', evidence:'複数プロジェクトにわたる設計資料の管理を一貫して担当してきた実績をもとにご支援します。' },
-  automation_transfer:    { bg:'#E1F5EE', ic:'#085041', icon:'⚙', title:'搬送・移動工程の自動化設備設計', body:'繰り返し搬送作業を自動化する設備を設計します。部品の整列・仕分け・移送など幅広く対応。', evidence:'精密部品の位置決め・搬送を伴う自動調整装置の設計を複数手がけてきた実績があります。' },
-  automation_inspection:  { bg:'#FAEEDA', ic:'#633806', icon:'🔬', title:'測定・検査工程の自動化設備設計', body:'手作業での測定・検査を機械化。ばらつきをなくし、工数削減と品質安定を同時に実現します。', evidence:'精度が求められる計測・検査装置の設計経験があります。光学系を組み込んだ検査装置の対応も可能です。' },
-  automation_assembly:    { bg:'#E1F5EE', ic:'#085041', icon:'⚡', title:'加工・組み立て工程の自動化設備設計', body:'はんだ付け、圧入、組み付けなどの作業を自動化。自動はんだ付け装置の設計実績もあります。', evidence:'自動はんだ付け装置の設計実績あり。PLC（シーケンサー）を使った制御系の簡易設計にも対応可能です。' },
-  optical_new:        { bg:'#F3EEFF', ic:'#5B2D8E', icon:'💡', title:'光学系の新規設計', body:'照明光学系・投射光学系・導光板など、用途に合わせた光学系を一から設計します。LightTools・Zemaxによるシミュレーションも対応。', evidence:'光通信・ホログラフィックメモリ・HUD投射エンジンなど、多様な光学系設計の実務経験があります。' },
-  optical_review:     { bg:'#F3EEFF', ic:'#5B2D8E', icon:'🔎', title:'光学系の性能改善・見直し', body:'「性能が出ない」「理由がわからない」という状態から、シミュレーションを使って原因を特定・改善提案します。', evidence:'光学シミュレーションソフト（LightTools・Zemax OpticStudio）を用いた設計最適化の経験があります。' },
-  optical_hud:        { bg:'#F3EEFF', ic:'#5B2D8E', icon:'🥽', title:'HUD・ARグラス向け光学設計', body:'車載HUDの投射エンジン、ARグラス向けのLED+LCoS光学系・BSA導光板など、先端光学デバイスの設計に対応します。', evidence:'LSM投射エンジン（HUD用）、ARグラス向け光学エンジンの設計実績があります。試作フェーズからの対応も可能です。' },
-  repair:   { bg:'#FAEEDA', ic:'#633806', icon:'🔧', title:'古い設備の修理・改造', body:'図面も資料も残っていなくても、現物を調査して修理・改造の方針を提案します。現地確認から対応可能です。', evidence:'図面や資料のない設備への対応経験あり。現物ベースで修理・改造の方針を組み立てるノウハウがあります。' },
-  scale_line: { bg:'#E6F1FB', ic:'#0C447C', icon:'🏭', title:'製造ライン全体の自動化・改善提案', body:'工程単位での課題を整理し、優先度の高い箇所から自動化をご提案。段階的な改善計画も作成します。', evidence:'量産設備設計の経験をもとに、ライン全体を見渡した設計アプローチが可能です。' },
-  consult:  { bg:'#E1F5EE', ic:'#085041', icon:'💬', title:'まずは無料ヒアリング・課題整理', body:'「何から手をつければいいかわからない」という段階から大歓迎です。現状をお聞きし、優先順位の整理からご一緒します。', evidence:'メカ設計・光学設計・図面管理まで幅広く経験した技術者が、現場目線でお話を伺います。' },
+  drawing_paper:     { bg:'#E6F1FB', ic:'#0C447C', icon:'📋', title:'紙図面の電子化・デジタル管理',           body:'紙で保管されている図面を電子データ（PDF・DXF等）に変換。検索・共有しやすい形で整理します。',                                                                    evidence:'精密機器メーカーでの長年の設計業務で、多数の設備図面を管理・更新してきた実績があります。' },
+  drawing_2dto3d:    { bg:'#E1F5EE', ic:'#085041', icon:'📐', title:'2D図面から3Dモデルへの変換',             body:'既存の2D図面をもとに3D CADモデルを作成。干渉チェックや設計変更が格段にやりやすくなります。',                                                                   evidence:'2D・3D CADを用いた自動機・光学機器・製品設計を複数担当。メカ設計から光学系まで幅広く対応できます。' },
+  drawing_reverse:   { bg:'#FAEEDA', ic:'#633806', icon:'🔍', title:'現物からの図面起こし（リバースエンジニアリング）', body:'図面のない現物設備を実測・調査し、図面を新規作成。設備の修理・改造・後継機製作に活用できます。',                                              evidence:'図面・資料のない設備への対応経験あり。現物から設計情報を復元するノウハウがあります。' },
+  drawing_manage:    { bg:'#E1F5EE', ic:'#085041', icon:'🗂', title:'図面整理・管理体制の構築支援',           body:'バラバラになっている図面を整理し、検索・更新しやすい管理ルールを作ります。電子化と合わせてご提案も可能です。',                                                  evidence:'複数プロジェクトにわたる設計資料の管理を一貫して担当してきた実績をもとにご支援します。' },
+  automation_transfer:   { bg:'#E1F5EE', ic:'#085041', icon:'⚙', title:'搬送・移動工程の自動化設備設計',     body:'繰り返し搬送作業を自動化する設備を設計します。部品の整列・仕分け・移送など幅広く対応。',                                                                       evidence:'精密部品の位置決め・搬送を伴う自動調整装置の設計を複数手がけてきた実績があります。' },
+  automation_inspection: { bg:'#FAEEDA', ic:'#633806', icon:'🔬', title:'測定・検査工程の自動化設備設計',    body:'手作業での測定・検査を機械化。ばらつきをなくし、工数削減と品質安定を同時に実現します。',                                                                       evidence:'精度が求められる計測・検査装置の設計経験があります。光学系を組み込んだ検査装置の対応も可能です。' },
+  automation_assembly:   { bg:'#E1F5EE', ic:'#085041', icon:'🔩', title:'加工・組み立て工程の自動化設備設計', body:'はんだ付け、圧入、組み付けなどの作業を自動化。自動はんだ付け装置の設計実績もあります。',                                                                evidence:'自動はんだ付け装置の設計実績あり。PLC（シーケンサー）を使った制御系の簡易設計にも対応可能です。' },
+  optical_new:       { bg:'#F3EEFF', ic:'#5B2D8E', icon:'💡', title:'光学系の新規設計',                      body:'照明光学系・投射光学系・導光板など、用途に合わせた光学系を一から設計します。LightTools・Zemaxによるシミュレーションも対応。',                             evidence:'光通信からHUD投射エンジンまで、多様な光学系設計の実務経験があります。' },
+  optical_review:    { bg:'#F3EEFF', ic:'#5B2D8E', icon:'🔎', title:'光学系の性能改善・見直し',              body:'「性能が出ない」「理由がわからない」という状態から、シミュレーションを使って原因を特定・改善提案します。',                                                   evidence:'LightTools・Zemax OpticStudioを用いた光学設計最適化の経験があります。' },
+  optical_hud:       { bg:'#F3EEFF', ic:'#5B2D8E', icon:'🥽', title:'HUD・ARグラス向け光学設計',            body:'車載HUDの投射エンジン、ARグラス向けのLED+LCoS光学系・BSA導光板など、先端光学デバイスの設計に対応します。',                                              evidence:'HUD用投射エンジン・ARグラス向け光学エンジンの設計実績があります。試作フェーズからの対応も可能です。' },
+  elec_circuit:      { bg:'#FFF8E1', ic:'#7B4F00', icon:'🔌', title:'電気回路・基板設計',                    body:'電気回路の設計からアートワーク指示書の作成まで対応。USB2.0・DisplayPort・MIPI D-PHYなどの高速信号にも対応可能です。',                                       evidence:'高速デジタル信号（USB・DisplayPort・MIPI）を含む基板設計の経験があります。MCU（NXP製）を用いた設計実績もあります。' },
+  elec_fpc:          { bg:'#FFF8E1', ic:'#7B4F00', icon:'📏', title:'FPC（フレキシブル基板）設計',           body:'薄型・屈曲が求められる部位へのFPC設計。LD・受光素子の搭載、0.35mmピッチコネクタ、MIPI信号の取り扱いにも対応します。',                                      evidence:'精密光学デバイス向けFPCの設計実績あり。Acrova GMM（機械CAD）を用いたFPC設計に対応できます。' },
+  elec_emi:          { bg:'#FFF8E1', ic:'#7B4F00', icon:'📡', title:'EMI対策・ノイズ問題の解決',             body:'放射エミッションの測定（サイト利用）からスペクトラムアナライザを使った対策検討まで一貫して対応します。',                                                      evidence:'EMI測定・対策検討の実務経験があります。設計段階からのEMI対策提案も可能です。' },
+  elec_debug:        { bg:'#FFF8E1', ic:'#7B4F00', icon:'🛠', title:'電気回路のデバッグ・検証',              body:'「動かない」「誤動作する」という状態から、オシロスコープを使った原因調査・検証・修正提案まで対応します。',                                                    evidence:'回路デバッグ検証（オシロスコープ利用）と電気部品の取り付け・交換作業の実務経験があります。' },
+  prod_line:         { bg:'#E8F5E9', ic:'#1B5E20', icon:'🏗', title:'生産ライン構築・立ち上げ支援',          body:'新規生産ラインの設計・設備選定・治工具設計から、現場への作業指導・初期立ち上げまで一貫して支援します。',                                                      evidence:'海外工場を含む新規生産ラインの構築・立ち上げ経験があります。生産技術12年の実績をもとに対応します。' },
+  prod_kaizen:       { bg:'#E8F5E9', ic:'#1B5E20', icon:'📉', title:'現場の工数削減・不良低減',              body:'IE手法をベースとした作業改善・省人化の推進。設計側と現場側の両面からアプローチし、根本解決を目指します。',                                                    evidence:'製造技術10年の経験で、工数低減・不良低減を設計改善と現場改善の双方から進めてきた実績があります。' },
+  prod_design:       { bg:'#E8F5E9', ic:'#1B5E20', icon:'✏️', title:'製品設計・構造設計',                    body:'ダイカスト・樹脂成型・板金・トレー・梱包材など幅広い素材・工法に対応した製品設計。ARグラスなどの先端製品の設計経験もあります。',                            evidence:'量産製品の開発〜量産まで一貫した設計経験があります。生産性と品質を両立した設計を最初から作り込めることが強みです。' },
+  prod_sim:          { bg:'#E8F5E9', ic:'#1B5E20', icon:'💻', title:'設計解析・シミュレーション',            body:'応力解析・熱解析・振動解析・衝撃解析を設計段階で実施し、試作前に問題を検出・設計品質を担保します。',                                                          evidence:'設計段階での品質担保を目的とした各種CAE解析（応力・熱・振動・衝撃）の実務経験があります。' },
+  repair:            { bg:'#FAEEDA', ic:'#633806', icon:'🔧', title:'古い設備の修理・改造',                  body:'図面も資料も残っていなくても、現物を調査して修理・改造の方針を提案します。現地確認から対応可能です。',                                                          evidence:'図面や資料のない設備への対応経験あり。現物ベースで修理・改造の方針を組み立てるノウハウがあります。' },
+  scale_line:        { bg:'#E6F1FB', ic:'#0C447C', icon:'🏭', title:'製造ライン全体の自動化・改善提案',      body:'工程単位での課題を整理し、優先度の高い箇所から自動化をご提案。段階的な改善計画も作成します。',                                                              evidence:'量産設備設計・生産技術の経験をもとに、ライン全体を見渡した設計アプローチが可能です。' },
+  consult:           { bg:'#E1F5EE', ic:'#085041', icon:'💬', title:'まずは無料ヒアリング・課題整理',        body:'「何から手をつければいいかわからない」という段階から大歓迎です。現状をお聞きし、優先順位の整理からご一緒します。',                                            evidence:'メカ・光学・電気・生産技術まで幅広く経験した技術者が、現場目線でお話を伺います。' },
 };
 
 let company = '';
@@ -251,7 +287,12 @@ let history = [];
 function visibleSteps() {
   return QUESTIONS.filter(q => {
     if (q.cond && !Object.entries(q.cond).every(([k,v]) => answers[k] === v)) return false;
-    if (q.cond_not && Object.entries(q.cond_not).some(([k,v]) => answers[k] === v)) return false;
+    if (q.cond_not) {
+      for (const [k,v] of Object.entries(q.cond_not)) {
+        const vals = Array.isArray(v) ? v : [v];
+        if (vals.includes(answers[k])) return false;
+      }
+    }
     return true;
   });
 }
@@ -261,14 +302,14 @@ function currentQ() {
 function totalSteps() {
   const s = answers.situation;
   if (s === 'repair' || s === 'consult') return 1;
-  if (s === 'optical') return 2;
+  if (s === 'optical' || s === 'electrical' || s === 'production') return 2;
   return 3;
 }
 
 function getServices() {
   const s = [];
-  if (answers.situation === 'repair')   s.push(SERVICES.repair);
-  if (answers.situation === 'consult')  s.push(SERVICES.consult);
+  if (answers.situation === 'repair')  s.push(SERVICES.repair);
+  if (answers.situation === 'consult') s.push(SERVICES.consult);
   if (answers.drawing_detail === 'paper')   s.push(SERVICES.drawing_paper);
   if (answers.drawing_detail === '2dto3d')  s.push(SERVICES.drawing_2dto3d);
   if (answers.drawing_detail === 'reverse') s.push(SERVICES.drawing_reverse);
@@ -280,6 +321,14 @@ function getServices() {
   if (answers.optical_detail === 'optical_review')  s.push(SERVICES.optical_review);
   if (answers.optical_detail === 'optical_hud')     s.push(SERVICES.optical_hud);
   if (answers.optical_detail === 'optical_consult') s.push(SERVICES.consult);
+  if (answers.electrical_detail === 'elec_circuit') s.push(SERVICES.elec_circuit);
+  if (answers.electrical_detail === 'elec_fpc')     s.push(SERVICES.elec_fpc);
+  if (answers.electrical_detail === 'elec_emi')     s.push(SERVICES.elec_emi);
+  if (answers.electrical_detail === 'elec_debug')   s.push(SERVICES.elec_debug);
+  if (answers.production_detail === 'prod_line')    s.push(SERVICES.prod_line);
+  if (answers.production_detail === 'prod_kaizen')  s.push(SERVICES.prod_kaizen);
+  if (answers.production_detail === 'prod_design')  s.push(SERVICES.prod_design);
+  if (answers.production_detail === 'prod_sim')     s.push(SERVICES.prod_sim);
   if (answers.scale === 'line') s.push(SERVICES.scale_line);
   if (s.length === 0) s.push(SERVICES.consult);
   if (s.length < 2)  s.push(SERVICES.drawing_manage);
